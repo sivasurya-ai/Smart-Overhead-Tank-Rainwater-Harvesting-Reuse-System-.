@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#092b46">
+<title>HYDRO SPARK | Smart Rainwater Harvesting</title>
+<style>
+:root{--navy:#092b46;--blue:#168acb;--cyan:#5dd6d0;--ink:#17354b;--muted:#587184;--paper:#f3f8fb;--white:#fff;--line:#d9e7ef}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.65}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:10;background:rgba(9,43,70,.96);backdrop-filter:blur(12px);color:white;box-shadow:0 5px 24px #06253a22}
+.nav{max-width:1160px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-weight:850;letter-spacing:1.4px;font-size:1.1rem}.brand span{color:var(--cyan)}
+nav{display:flex;gap:20px;align-items:center}nav a{font-size:.88rem;color:#e3f1f8}nav a:hover{color:var(--cyan)}
+.menu{display:none;background:none;border:1px solid #ffffff55;color:white;border-radius:8px;padding:7px 11px;font-size:1.2rem}
+.hero{background:radial-gradient(circle at 80% 20%,#1b668c 0,#103f61 30%,var(--navy) 70%);color:white;overflow:hidden}
+.hero-inner{max-width:1160px;margin:auto;padding:92px 22px 88px;display:grid;grid-template-columns:1.15fr .85fr;gap:45px;align-items:center}
+.kicker{color:var(--cyan);font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:.8rem}
+h1{font-size:clamp(2.5rem,5.5vw,4.7rem);line-height:1.06;letter-spacing:-2px;margin:16px 0 20px}
+.hero p{color:#d4e8f3;font-size:1.12rem;max-width:620px}
+.btn{display:inline-block;margin-top:18px;padding:12px 20px;border-radius:9px;background:var(--cyan);color:#07334a;font-weight:800;transition:.2s}.btn:hover{transform:translateY(-3px);box-shadow:0 8px 22px #0003}
+.hero-art{min-height:330px;border:1px solid #ffffff2b;border-radius:26px;background:linear-gradient(150deg,#dff8ff22,#ffffff08);display:grid;place-items:center;position:relative;overflow:hidden}
+.tank-scene{width:85%;height:260px;position:relative;display:flex;align-items:end;justify-content:center}
+.cloud{position:absolute;top:4px;left:12%;font-size:4rem;filter:drop-shadow(0 8px 10px #001a2c55)}
+.raindrop{position:absolute;top:90px;color:#76e4ff;font-size:1.3rem;animation:fall 1.7s linear infinite}.d2{left:28%;animation-delay:.4s}.d3{left:42%;animation-delay:.8s}.d4{left:58%;animation-delay:.2s}.d5{left:72%;animation-delay:1s}
+.tank{width:155px;height:170px;border-radius:24px 24px 15px 15px;background:linear-gradient(90deg,#123f61,#247eaa 45%,#0c3859);border:5px solid #b6dce9;box-shadow:inset -12px 0 0 #062b48aa,0 18px 30px #001a2c66;position:relative}
+.tank:before{content:"";position:absolute;left:-8px;right:-8px;top:-12px;height:20px;border-radius:50%;background:#3a91b8;border:4px solid #b6dce9}
+.tank:after{content:"";position:absolute;left:0;right:0;bottom:25px;height:5px;background:#78d9e8;box-shadow:0 -35px #78d9e8,0 -70px #78d9e8}
+.pipe{position:absolute;right:7%;bottom:42px;width:50px;height:8px;background:#77d9ec;border-radius:5px;box-shadow:22px 0 0 #77d9ec}
+section{padding:76px 22px}.wrap{max-width:1100px;margin:auto}.eyebrow{color:#168acb;font-size:.78rem;font-weight:850;letter-spacing:2px;text-transform:uppercase}
+h2{font-size:clamp(1.9rem,3vw,2.65rem);line-height:1.2;margin:8px 0 14px;color:var(--navy);letter-spacing:-.7px}
+.lead{max-width:720px;color:var(--muted);margin:0 0 32px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 8px 28px #123a5010}
+.card h3{margin:8px 0;color:var(--navy);font-size:1.12rem}.card p{margin:0;color:var(--muted);font-size:.95rem}
+.icon{font-size:1.8rem}.topline{border-top:4px solid var(--blue)}
+.alt{background:#eaf3f8}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.team{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
+.person{padding:13px 15px;border-radius:10px;background:#ffffff14;border:1px solid #ffffff26;color:white;font-weight:650}
+.dark-title{color:white}.dark-copy{color:#c9e1ee}
+.sdg{background:var(--navy);color:white;border-radius:20px;padding:28px;display:flex;gap:22px;align-items:center}
+.sdg-num{font-size:3.5rem;font-weight:900;color:var(--cyan);line-height:1}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.step{background:white;border:1px solid var(--line);border-radius:14px;padding:18px 14px}
+.step b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#dff6f6;color:#087a88;margin-bottom:12px}
+.step h3{font-size:1rem;color:var(--navy);margin:0 0 7px}.step p{font-size:.87rem;color:var(--muted);margin:0}
+.flow{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:9px;margin-top:24px}
+.flow span{background:#e1f5f7;color:#07566c;border:1px solid #b9e5e9;border-radius:9px;padding:10px 13px;font-weight:750;font-size:.9rem}
+.arrow{color:#168acb;font-weight:900}
+.prototype{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.proto{background:white;border-radius:14px;border:1px solid var(--line);padding:20px}
+.proto h3{margin:0 0 6px;color:var(--navy)}
+table{width:100%;border-collapse:collapse;background:white;border-radius:14px;overflow:hidden;box-shadow:0 8px 28px #123a500d}
+th{background:var(--navy);color:white;text-align:left;padding:15px}td{padding:15px;border-bottom:1px solid var(--line);color:#405d70}tr:last-child td{border:0}
+.pending{color:#168b78;font-weight:750}
+.impact{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.impact ul{padding-left:20px;color:var(--muted)}.impact li{margin:9px 0}
+.notice{margin-top:25px;padding:17px 20px;background:#fff4dc;border-left:4px solid #e7a52e;border-radius:9px;color:#72501b;font-weight:650}
+footer{background:#061f34;color:#d4e6ef;padding:35px 22px;text-align:center}
+footer strong{color:var(--cyan)}footer p{margin:5px}
+@keyframes fall{0%{transform:translateY(-10px);opacity:0}30%{opacity:1}100%{transform:translateY(110px);opacity:0}}
+@media(max-width:800px){nav{display:none;position:absolute;top:58px;left:0;right:0;background:var(--navy);padding:18px 24px;flex-direction:column;align-items:flex-start}nav.open{display:flex}.menu{display:block}.hero-inner,.two{grid-template-columns:1fr}.hero-inner{padding-top:65px}.hero-art{min-height:290px}.grid{grid-template-columns:1fr 1fr}.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){section{padding:55px 18px}.grid,.prototype,.impact{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.hero-inner{padding-left:20px;padding-right:20px}.team{grid-template-columns:1fr 1fr}table{font-size:.83rem}th,td{padding:10px 8px}.sdg{align-items:flex-start}.sdg-num{font-size:2.7rem}}
+</style>
+</head>
+<body>
+<header><div class="nav"><a class="brand" href="#home">HYDRO <span>SPARK</span></a><button class="menu" aria-label="Open navigation" onclick="document.querySelector('nav').classList.toggle('open')">☰</button><nav>
+<a href="#about">About</a><a href="#problem">Problem</a><a href="#solution">Solution</a><a href="#process">Process</a><a href="#prototype">Prototype</a><a href="#testing">Testing</a><a href="#impact">Impact</a>
+</nav></div></header>
+<main>
+<section class="hero" id="home"><div class="hero-inner"><div>
+<div class="kicker">SDG 6 · Clean Water and Sanitation</div>
+<h1>Smart Overhead Tank Rainwater Harvesting &amp; Reuse System</h1>
+<p>Collect it. Filter it. Store it. Reuse it responsibly.</p>
+<a class="btn" href="#solution">Explore the system ↓</a>
+</div><div class="hero-art" aria-label="Illustration of rain falling into a storage tank"><div class="tank-scene"><div class="cloud">☁️</div><span class="raindrop">💧</span><span class="raindrop d2">💧</span><span class="raindrop d3">💧</span><span class="raindrop d4">💧</span><span class="raindrop d5">💧</span><div class="tank"></div><div class="pipe"></div></div></div></div></section>
+<section id="about"><div class="wrap two"><div><div class="eyebrow">Team &amp; project overview</div><h2>Meet Team HYDRO SPARK</h2><p class="lead">A practical system that collects rainwater from the roof, filters it, stores it in an overhead tank, helps prevent overflow and makes the water available for suitable non-drinking uses.</p><div class="team"><div class="person">SIVASURYA.P</div><div class="person">NITHISH.P.A</div><div class="person">KISHORE.M</div><div class="person">ABIREAMI.M</div></div></div><div class="sdg"><div class="sdg-num">06</div><div><div class="eyebrow" style="color:#5dd6d0">Primary goal</div><h3 class="dark-title">Clean Water and Sanitation</h3><p class="dark-copy">Save every drop, reduce waste and use water responsibly. Early water-quality screening can help communities identify concerns and seek proper testing.</p><small>Linked goal: SDG 3 – Good Health and Well-being</small></div></div></div></section>
+<section class="alt" id="problem"><div class="wrap"><div class="eyebrow">Why this matters</div><h2>The problem</h2><p class="lead">Rainwater and stored water can be wasted when collection and tank management are not properly arranged.</p><div class="grid">
+<div class="card topline"><div class="icon">🌧️</div><h3>Roof runoff is lost</h3><p>No gutters, filter or collection arrangement on many roofs.</p></div>
+<div class="card topline"><div class="icon">🚰</div><h3>Tanks overflow</h3><p>Pumps run on and levels are checked by hand, wasting water and electricity.</p></div>
+<div class="card topline"><div class="icon">♻️</div><h3>Overflow is unused</h3><p>Excess water leaves with no planned reuse or recharge route.</p></div>
+</div></div></section>
+<section><div class="wrap"><div class="eyebrow">Existing solution &amp; gap</div><h2>What is missing today?</h2><div class="two"><div class="card"><h3>Existing situation</h3><ul><li>Roof runoff is not collected.</li><li>Overhead tanks are filled by pumps and checked by hand.</li><li>No first-flush diverter or filter for dirty early runoff.</li><li>Overflow pipe discharges water without reuse or recharge.</li></ul></div><div class="card"><h3>The gap</h3><ul><li>No single arrangement combines harvesting and overflow control.</li><li>Tank level is not monitored automatically.</li><li>No clearly labelled outlet for non-drinking reuse.</li><li>The system needs to be affordable, modular and easy to maintain.</li></ul></div></div></div></section>
+<section class="alt" id="solution"><div class="wrap"><div class="eyebrow">Our approach</div><h2>Proposed solution &amp; objectives</h2><p class="lead">A roof-to-tank collection path, simple filtration, level alert and separate outlets for reuse and overflow.</p><div class="grid">
+<div class="card"><div class="icon">🌦️</div><h3>Collect rainwater</h3><p>Capture rainwater that would otherwise run off the roof.</p></div>
+<div class="card"><div class="icon">🧹</div><h3>Filter incoming water</h3><p>Divert the initial dirty runoff and reduce dirt and debris entering the tank.</p></div>
+<div class="card"><div class="icon">📡</div><h3>Monitor tank level</h3><p>Use a level sensor or float switch with an alert to help reduce overflow.</p></div>
+<div class="card"><div class="icon">🌱</div><h3>Reuse responsibly</h3><p>Provide a labelled outlet for suitable non-drinking uses such as plants and cleaning.</p></div>
+<div class="card"><div class="icon">🛠️</div><h3>Keep it maintainable</h3><p>Use a modular, affordable design that is easy to inspect and maintain.</p></div>
+<div class="card"><div class="icon">↗️</div><h3>Manage overflow</h3><p>Send excess water through a separate line to a drain or recharge pit.</p></div>
+</div><div class="flow" aria-label="System flow"><span>Roof catchment</span><b class="arrow">→</b><span>Gutter &amp; downpipe</span><b class="arrow">→</b><span>First-flush diverter</span><b class="arrow">→</b><span>Filter</span><b class="arrow">→</b><span>Covered tank</span><b class="arrow">→</b><span>Reuse outlet</span></div><p style="text-align:center;color:var(--muted);margin-top:14px">A separate overflow line carries excess water to a drain or recharge pit. A level sensor supports tank monitoring.</p></div></section>
+<section id="process"><div class="wrap"><div class="eyebrow">Methodology</div><h2>How the system is developed</h2><p class="lead">The design process moves from identifying the issue to testing the assembled model.</p><div class="steps">
+<div class="step"><b>1</b><h3>Identify the problem</h3><p>Rain runoff is lost and tanks overflow.</p></div>
+<div class="step"><b>2</b><h3>Plan the layout</h3><p>Plan water path, inlet, outlet and overflow.</p></div>
+<div class="step"><b>3</b><h3>Choose components</h3><p>Select low-cost, locally available parts.</p></div>
+<div class="step"><b>4</b><h3>Build the model</h3><p>Assemble in stages, gravity-fed first.</p></div>
+<div class="step"><b>5</b><h3>Test and improve</h3><p>Check flow, alert and overflow.</p></div>
+</div><div class="card" style="margin-top:22px"><strong>Water path:</strong> Roof → gutter → first-flush diverter → filter → covered tank → reuse outlet, with a separate overflow line.</div></div></section>
+<section class="alt" id="prototype"><div class="wrap"><div class="eyebrow">Model components</div><h2>Prototype overview</h2><p class="lead">A tabletop working model demonstrates how rainwater is collected, filtered, stored and made available for reuse.</p><div class="prototype">
+<div class="proto"><div class="icon">🏠</div><h3>Roof, gutter and downpipe</h3><p>Small sloped roof with a half-pipe gutter to collect and guide runoff.</p></div>
+<div class="proto"><div class="icon">🧺</div><h3>First-flush and filter</h3><p>Diverter bottle and removable mesh filter to divert early dirty water and hold back debris.</p></div>
+<div class="proto"><div class="icon">🛢️</div><h3>Tank and level control</h3><p>Covered tank on a stand, with a float switch and buzzer.</p></div>
+<div class="proto"><div class="icon">🔁</div><h3>Overflow and reuse outlet</h3><p>Separate overflow pipe and a clearly labelled tap for non-drinking use.</p></div>
+</div><div class="notice">Safety note: Label the outlet NON-DRINKING WATER. Never drink untreated rainwater.</div></div></section>
+<section id="testing"><div class="wrap"><div class="eyebrow">Validation</div><h2>Testing &amp; results</h2><p class="lead">The PPT lists the following checks. The result fields are intentionally left as pending because measured results were not provided.</p><table><thead><tr><th>Test</th><th>What we check</th><th>Result</th></tr></thead><tbody>
+<tr><td>Collection</td><td>Water poured on the roof reaches the tank.</td><td class="pending">To be added</td></tr>
+<tr><td>First flush and filter</td><td>Early dirty water is diverted and debris is held back.</td><td class="pending">To be added</td></tr>
+<tr><td>Level alert</td><td>Buzzer or LED works at the high-water level.</td><td class="pending">To be added</td></tr>
+<tr><td>Overflow</td><td>Excess water leaves safely through the overflow pipe.</td><td class="pending">To be added</td></tr>
+<tr><td>Reuse outlet</td><td>Tap supplies water for plants and cleaning.</td><td class="pending">To be added</td></tr>
+</tbody></table></div></section>
+<section class="alt" id="impact"><div class="wrap"><div class="eyebrow">Long-term value</div><h2>Expected impact &amp; sustainability</h2><div class="impact">
+<div class="card"><div class="icon">💧</div><h3>Expected impact</h3><ul><li>Saves roof runoff for reuse.</li><li>Less pump running and tank overflow.</li><li>Reduces supplied water used for gardening and cleaning.</li></ul></div>
+<div class="card"><div class="icon">🌿</div><h3>Sustainability</h3><ul><li>Modular design; parts can be repaired individually.</li><li>Simple regular cleaning and checks.</li><li>Possible upgrades: level display, alerts and rain gauge.</li></ul></div>
+</div><div class="notice">SAVE WATER • PREVENT OVERFLOW • REUSE RESPONSIBLY</div></div></section>
+</main>
+<footer><p><strong>TEAM HYDRO SPARK</strong></p><p>Smart Overhead Tank Rainwater Harvesting &amp; Reuse System</p><p>SDG 6 · Clean Water and Sanitation</p></footer>
+<script>
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>document.querySelector('nav').classList.remove('open')));
+</script>
+</body></html>
